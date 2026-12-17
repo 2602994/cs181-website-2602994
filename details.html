@@ -7,18 +7,31 @@
     <title>CineScope | Movie Details</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+<script src="js/app.js" defer></script>
 <body>
+    
+<header>
+    <h1>CineScope</h1>
 
-    <header>
-        <h1>CineScope</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="explore.html">Explore Movies</a>
-            <a href="details.html">Movie Details</a>
-            <a href="reviews.html">Reviews</a>
-            <a href="watchlist.html">My Watchlist</a>
-        </nav>
-    </header>
+    <button id="menuToggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore Movies</a>
+        <a href="details.html">Movie Details</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="watchlist.html">My Watchlist</a>
+    </nav>
+
+    <button id="darkToggle" type="button">
+        Toggle Dark Mode
+    </button>
+</header>
 
     <main>
         <section>
@@ -49,7 +62,7 @@
     </main>
 
     <footer>
-        <p>2026 CineScope. All rights reserved.</p>
+        <p><span class="currentYear">2026</span> CineScope. All rights reserved.</p>
     </footer>
 
 </body>

@@ -109,3 +109,66 @@ input, select, textarea {
 input:focus, textarea:focus, select:focus {
     outline: 2px solid var(--primary);
 }
+
+/* Responsive Navigation */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#menuToggle {
+    display: none;
+}
+
+#mainNav {
+    display: flex;
+    align-items: center;
+}
+
+/* Dark Mode */
+body.dark {
+    --background: #F3F4F6;
+    --card-color: #FFFFFF;
+    --text-color: #111827;
+    --muted-color: #4B5563;
+}
+
+body.dark nav a {
+    color: var(--text-color);
+}
+
+/* Mobile Layout */
+@media (max-width: 600px) {
+    header {
+        flex-direction: row;
+    }
+
+    #menuToggle {
+        display: block;
+    }
+
+    #mainNav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    #mainNav.show {
+        display: flex;
+    }
+}
+
+/* Tablet Layout */
+@media (min-width: 601px) and (max-width: 900px) {
+    nav {
+        gap: 12px;
+    }
+}
