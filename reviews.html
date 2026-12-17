@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineScope | Reviews and Ratings</title>
+</head>
+<body>
+
+    <header>
+        <h1>CineScope</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Movies</a>
+            <a href="details.html">Movie Details</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="watchlist.html">My Watchlist</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Write a Movie Review</h2>
+
+            <form id="reviewForm">
+
+                <label for="username">Your Name:</label>
+                <input type="text" id="username"
+                       name="username" required>
+
+                <br><br>
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email"
+                       name="email" required>
+
+                <br><br>
+
+                <label for="movie">Select Movie:</label>
+                <select id="movie" name="movie" required>
+                    <option value="">Choose a movie</option>
+                    <option value="Inception">Inception</option>
+                    <option value="Interstellar">Interstellar</option>
+                    <option value="The Dark Knight">The Dark Knight</option>
+                </select>
+
+                <br><br>
+
+                <label for="rating">Your Rating:</label>
+                <select id="rating" name="rating" required>
+                    <option value="">Choose rating</option>
+                    <option value="5">5 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="2">2 Stars</option>
+                    <option value="1">1 Star</option>
+                </select>
+
+                <br><br>
+
+                <label for="message">Your Review:</label>
+                <textarea id="message" name="message"
+                          rows="5" required></textarea>
+
+                <br><br>
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CineScope. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
