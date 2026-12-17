@@ -1,0 +1,51 @@
+
+[
+    {
+        "id": 1,
+        "name": "Inception",
+        "category": "Sci-Fi",
+        "year": 2010,
+        "rating": 8.8,
+        "image": "https://placehold.co/300x450?text=Inception"
+    },
+    {
+        "id": 2,
+        "name": "Interstellar",
+        "category": "Sci-Fi",
+        "year": 2014,
+        "rating": 8.7,
+        "image": "https://placehold.co/300x450?text=Interstellar"
+    },
+    {
+        "id": 3,
+        "name": "The Dark Knight",
+        "category": "Action",
+        "year": 2008,
+        "rating": 9.0,
+        "image": "https://placehold.co/300x450?text=Dark+Knight"
+    },
+    {
+        "id": 4,
+        "name": "Titanic",
+        "category": "Romance",
+        "year": 1997,
+        "rating": 7.9,
+        "image": "https://placehold.co/300x450?text=Titanic"
+    },
+    {
+        "id": 5,
+        "name": "Joker",
+        "category": "Drama",
+        "year": 2019,
+        "rating": 8.4,
+        "image": "https://placehold.co/300x450?text=Joker"
+    },
+    {
+        "id": 6,
+        "name": "Avengers Endgame",
+        "category": "Action",
+        "year": 2019,
+        "rating": 8.4,
+        "image": "https://placehold.co/300x450?text=Avengers"
+    }
+]
