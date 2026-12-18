@@ -204,3 +204,41 @@ const loadMovieDetails = async () => {
 if (detailsContainer) {
     loadMovieDetails();
 }
+
+const reviewForm = document.getElementById("reviewForm");
+
+if (reviewForm) {
+
+    reviewForm.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const name = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const movie = document.getElementById("movie").value;
+        const rating = document.getElementById("rating").value;
+        const message = document.getElementById("message").value.trim();
+
+        const formError = document.getElementById("formError");
+        const formSuccess = document.getElementById("formSuccess");
+
+        formError.textContent = "";
+        formSuccess.textContent = "";
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !email || !movie || !rating || !message) {
+            formError.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        if (!emailPattern.test(email)) {
+            formError.textContent = "Please enter a valid email.";
+            return;
+        }
+
+        formSuccess.textContent = "Your review has been submitted!";
+
+        reviewForm.reset();
+    });
+}
