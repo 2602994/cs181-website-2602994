@@ -80,7 +80,7 @@ const displayMovies = (movieList) => {
         rating.textContent = "Rating: " + movie.rating + "/10";
 
         const link = document.createElement("a");
-        link.href = "details.html";
+        link.href = `details.html?id=${movie.id}`;
         link.textContent = "View Details";
 
         card.append(
@@ -147,4 +147,60 @@ if (movieGrid && movieSearch && genreFilter) {
     genreFilter.addEventListener("change", filterMovies);
 
     loadMovies();
+}
+
+const detailsContainer =
+    document.getElementById("detailsContainer");
+
+const loadMovieDetails = async () => {
+    try {
+        const response = await fetch("data/items.json");
+
+        if (!response.ok) {
+            throw new Error("Movie data unavailable");
+        }
+
+        const data = await response.json();
+
+        const params = new URLSearchParams(window.location.search);
+        const movieId = Number(params.get("id"));
+
+        const movie = data.find(item => item.id === movieId);
+
+        if (!movie) {
+            detailsContainer.textContent = "Movie not found.";
+            return;
+        }
+
+        detailsContainer.replaceChildren();
+
+        const image = document.createElement("img");
+        image.src = movie.image;
+        image.alt = movie.name + " movie poster";
+
+        const title = document.createElement("h3");
+        title.textContent = movie.name;
+
+        const genre = document.createElement("p");
+        genre.textContent = "Genre: " + movie.category;
+
+        const year = document.createElement("p");
+        year.textContent = "Release Year: " + movie.year;
+
+        const rating = document.createElement("p");
+        rating.textContent = "Rating: " + movie.rating + "/10";
+
+        detailsContainer.append(
+            image, title, genre, year, rating
+        );
+
+    } catch (error) {
+        detailsContainer.textContent =
+            "Unable to load movie details.";
+        console.error(error);
+    }
+};
+
+if (detailsContainer) {
+    loadMovieDetails();
 }

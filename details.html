@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,30 +8,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <script src="js/app.js" defer></script>
+
 <body>
-    
-<header>
-    <h1>CineScope</h1>
 
-    <button id="menuToggle"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded="false">
-        ☰
-    </button>
+    <header>
+        <h1>CineScope</h1>
 
-    <nav id="mainNav">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore Movies</a>
-        <a href="details.html">Movie Details</a>
-        <a href="reviews.html">Reviews</a>
-        <a href="watchlist.html">My Watchlist</a>
-    </nav>
+        <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
 
-    <button id="darkToggle" type="button">
-        Toggle Light Mode
-    </button>
-</header>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Movies</a>
+            <a href="details.html">Movie Details</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="watchlist.html">My Watchlist</a>
+        </nav>
+
+        <button id="darkToggle" type="button">
+            Toggle Light Mode
+        </button>
+    </header>
 
     <main>
         <section>
@@ -39,9 +37,7 @@
 
             <h3>Inception</h3>
 
-            <img
-                src="https://placehold.co/300x400?text=Inception"
-                alt="Placeholder poster for Inception">
+            <img src="https://placehold.co/300x400?text=Inception" alt="Placeholder poster for Inception">
 
             <p><strong>Genre:</strong> Science Fiction / Thriller</p>
             <p><strong>Release Year:</strong> 2010</p>
@@ -59,6 +55,16 @@
 
             <a href="reviews.html">Write a Review</a>
         </section>
+        <section id="movieDetails">
+            <h2>Movie Information</h2>
+
+            <div id="detailsContainer">
+                <p>Loading movie details...</p>
+            </div>
+
+            <a href="explore.html">Back to Explore Movies</a>
+            <a href="reviews.html">Write a Review</a>
+        </section>
     </main>
 
     <footer>
@@ -66,4 +72,5 @@
     </footer>
 
 </body>
+
 </html>
