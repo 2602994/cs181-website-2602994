@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,30 +8,28 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <script src="js/app.js" defer></script>
+
 <body>
-   
-<header>
-    <h1>CineScope</h1>
 
-    <button id="menuToggle"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded="false">
-        ☰
-    </button>
+    <header>
+        <h1>CineScope</h1>
 
-    <nav id="mainNav">
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore Movies</a>
-        <a href="details.html">Movie Details</a>
-        <a href="reviews.html">Reviews</a>
-        <a href="watchlist.html">My Watchlist</a>
-    </nav>
+        <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
 
-    <button id="darkToggle" type="button">
-        Toggle Light Mode
-    </button>
-</header>
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore Movies</a>
+            <a href="details.html">Movie Details</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="watchlist.html">My Watchlist</a>
+        </nav>
+
+        <button id="darkToggle" type="button">
+            Toggle Light Mode
+        </button>
+    </header>
 
 
     <main>
@@ -41,14 +39,12 @@
             <form id="reviewForm">
 
                 <label for="username">Your Name:</label>
-                <input type="text" id="username"
-                       name="username" required>
+                <input type="text" id="username" name="username" required>
 
                 <br><br>
 
                 <label for="email">Email Address:</label>
-                <input type="email" id="email"
-                       name="email" required>
+                <input type="email" id="email" name="email" required>
 
                 <br><br>
 
@@ -75,8 +71,7 @@
                 <br><br>
 
                 <label for="message">Your Review:</label>
-                <textarea id="message" name="message"
-                          rows="5" required></textarea>
+                <textarea id="message" name="message" rows="5" required></textarea>
 
                 <br><br>
                 <p id="formError" role="alert"></p>
@@ -88,8 +83,9 @@
     </main>
 
     <footer>
-      <p><span class="currentYear">2026</span> CineScope. All rights reserved.</p>
+        <p><span class="currentYear">2026</span> CineScope. All rights reserved.</p>
     </footer>
 
 </body>
+
 </html>

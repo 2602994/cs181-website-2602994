@@ -82,15 +82,43 @@ const displayMovies = (movieList) => {
         const link = document.createElement("a");
         link.href = `details.html?id=${movie.id}`;
         link.textContent = "View Details";
+        // Add to Watchlist Button
 
-        card.append(
-            image,
-            title,
-            category,
-            year,
-            rating,
-            link
-        );
+const watchButton = document.createElement("button");
+
+watchButton.textContent = "Add to Watchlist";
+
+watchButton.addEventListener("click", () => {
+
+    const saved = JSON.parse(
+        localStorage.getItem("watchlist") || "[]"
+    );
+
+    const alreadySaved = saved.some(
+        item => item.id === movie.id
+    );
+
+    if (alreadySaved) {
+        watchButton.textContent = "Already Added";
+        return;
+    }
+
+    saved.push(movie);
+
+    localStorage.setItem("watchlist", JSON.stringify(saved));
+
+    watchButton.textContent = "Added!";
+});
+
+       card.append(
+    image,
+    title,
+    category,
+    year,
+    rating,
+    link,
+    watchButton
+);
 
         movieGrid.append(card);
     });
@@ -241,4 +269,63 @@ if (reviewForm) {
 
         reviewForm.reset();
     });
+}
+
+// Display Watchlist
+
+const watchlistContainer =
+    document.getElementById("watchlistContainer");
+
+const displayWatchlist = () => {
+
+    if (!watchlistContainer) return;
+
+    watchlistContainer.replaceChildren();
+
+    const saved = JSON.parse(
+        localStorage.getItem("watchlist") || "[]"
+    );
+
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    if (emptyMessage) {
+        emptyMessage.hidden = saved.length > 0;
+    }
+
+    saved.forEach(movie => {
+
+        const card = document.createElement("article");
+        card.classList.add("movie-card");
+
+        const title = document.createElement("h3");
+        title.textContent = movie.name;
+
+        const image = document.createElement("img");
+        image.src = movie.image;
+        image.alt = movie.name + " movie poster";
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+
+            const updated = saved.filter(
+                item => item.id !== movie.id
+            );
+
+            localStorage.setItem(
+                "watchlist",
+                JSON.stringify(updated)
+            );
+
+            displayWatchlist();
+        });
+
+        card.append(image, title, removeButton);
+        watchlistContainer.append(card);
+    });
+};
+
+if (watchlistContainer) {
+    displayWatchlist();
 }
