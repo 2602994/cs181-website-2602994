@@ -37,3 +37,114 @@ const yearElements = document.querySelectorAll(".currentYear");
 yearElements.forEach(element => {
     element.textContent = new Date().getFullYear();
 });
+
+// Load Movies from JSON
+
+const movieGrid = document.getElementById("movieGrid");
+const movieSearch = document.getElementById("movieSearch");
+const genreFilter = document.getElementById("genreFilter");
+const movieError = document.getElementById("movieError");
+
+let movies = [];
+
+const displayMovies = (movieList) => {
+
+    movieGrid.replaceChildren();
+
+    if (movieList.length === 0) {
+        movieError.textContent = "No movies found!";
+        return;
+    }
+
+    movieError.textContent = "";
+
+    movieList.forEach(movie => {
+
+        const card = document.createElement("article");
+        card.classList.add("movie-card");
+
+        const image = document.createElement("img");
+        image.src = movie.image;
+        image.alt = movie.name + " movie poster";
+
+        const title = document.createElement("h3");
+        title.textContent = movie.name;
+
+        const category = document.createElement("p");
+        category.textContent = "Genre: " + movie.category;
+
+        const year = document.createElement("p");
+        year.textContent = "Year: " + movie.year;
+
+        const rating = document.createElement("p");
+        rating.textContent = "Rating: " + movie.rating + "/10";
+
+        const link = document.createElement("a");
+        link.href = "details.html";
+        link.textContent = "View Details";
+
+        card.append(
+            image,
+            title,
+            category,
+            year,
+            rating,
+            link
+        );
+
+        movieGrid.append(card);
+    });
+};
+
+// Fetch Movie Data
+
+const loadMovies = async () => {
+
+    try {
+        const response = await fetch("data/items.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load movie data");
+        }
+
+        movies = await response.json();
+
+        displayMovies(movies);
+
+    } catch (error) {
+        movieError.textContent =
+            "Sorry! Movies could not be loaded.";
+        console.error("Movie loading error:", error);
+    }
+};
+
+// Search and Genre Filter
+
+const filterMovies = () => {
+
+    const searchValue = movieSearch.value.toLowerCase();
+    const selectedGenre = genreFilter.value;
+
+    const filteredMovies = movies.filter(movie => {
+
+        const matchesName =
+            movie.name.toLowerCase().includes(searchValue);
+
+        const matchesGenre =
+            selectedGenre === "All" ||
+            movie.category === selectedGenre;
+
+        return matchesName && matchesGenre;
+    });
+
+    displayMovies(filteredMovies);
+};
+
+if (movieGrid && movieSearch && genreFilter) {
+
+    movieSearch.addEventListener("input", filterMovies);
+
+    genreFilter.addEventListener("change", filterMovies);
+
+    loadMovies();
+}

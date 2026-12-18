@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CineScope | Explore Movies</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <script src="js/app.js" defer></script>
 <body>
@@ -29,29 +29,37 @@
     </nav>
 
     <button id="darkToggle" type="button">
-        Toggle Dark Mode
+        Toggle Light Mode
     </button>
 </header>
 
 
     <main>
         <section>
-            <h2>Explore Movies</h2>
-            <p>Discover movies from different genres.</p>
+    <h2>Explore Our Movie Collection</h2>
 
-            <label for="movieSearch">Search Movies:</label>
-            <input type="search" id="movieSearch"
-                   placeholder="Enter movie name">
+    <label for="movieSearch">Search Movies:</label>
+    <input
+        type="search"
+        id="movieSearch"
+        placeholder="Search by movie name..."
+    >
 
-            <h3>Popular Genres</h3>
-            <ul>
-                <li>Action</li>
-                <li>Comedy</li>
-                <li>Horror</li>
-                <li>Romance</li>
-                <li>Science Fiction</li>
-            </ul>
-        </section>
+    <label for="genreFilter">Filter by Genre:</label>
+    <select id="genreFilter">
+        <option value="All">All Genres</option>
+        <option value="Action">Action</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Romance">Romance</option>
+        <option value="Drama">Drama</option>
+    </select>
+
+    <p id="movieError" role="status"></p>
+
+    <div id="movieGrid" class="movie-grid">
+    </div>
+</section>
+
 
         <section>
             <h2>Movie Collection</h2>
