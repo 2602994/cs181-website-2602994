@@ -363,3 +363,71 @@ if (rouletteButton && rouletteResult) {
         }
     });
 }
+
+// Movie Face-Off
+
+const faceOffMovies = document.getElementById("faceOffMovies");
+const faceOffResult = document.getElementById("faceOffResult");
+
+if (faceOffMovies && faceOffResult) {
+
+    const loadFaceOff = async () => {
+
+        try {
+            const response = await fetch("data/items.json");
+
+            if (!response.ok) {
+                throw new Error("Unable to load movies");
+            }
+
+            const data = await response.json();
+
+            if (data.length < 2) {
+                throw new Error("Not enough movies");
+            }
+
+            const firstIndex = Math.floor(
+                Math.random() * data.length
+            );
+
+            let secondIndex;
+
+            do {
+                secondIndex = Math.floor(
+                    Math.random() * data.length
+                );
+            } while (firstIndex === secondIndex);
+
+            faceOffMovies.replaceChildren();
+
+            [data[firstIndex], data[secondIndex]].forEach(movie => {
+
+                const card = document.createElement("article");
+                card.classList.add("movie-card");
+
+                const title = document.createElement("h3");
+                title.textContent = movie.name;
+
+                const button = document.createElement("button");
+                button.textContent = "Choose This Movie";
+
+                button.addEventListener("click", () => {
+
+                    faceOffResult.textContent =
+                        movie.name + " wins your vote!";
+
+                });
+
+                card.append(title, button);
+                faceOffMovies.append(card);
+            });
+
+        } catch (error) {
+            faceOffResult.textContent =
+                "Unable to start Movie Face-Off.";
+            console.error(error);
+        }
+    };
+
+    loadFaceOff();
+}
