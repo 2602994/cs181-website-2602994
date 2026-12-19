@@ -329,3 +329,37 @@ const displayWatchlist = () => {
 if (watchlistContainer) {
     displayWatchlist();
 }
+// Movie Roulette
+
+const rouletteButton = document.getElementById("rouletteButton");
+const rouletteResult = document.getElementById("rouletteResult");
+
+if (rouletteButton && rouletteResult) {
+
+    rouletteButton.addEventListener("click", async () => {
+
+        try {
+            const response = await fetch("data/items.json");
+
+            if (!response.ok) {
+                throw new Error("Movie data unavailable");
+            }
+
+            const data = await response.json();
+
+            const randomIndex = Math.floor(
+                Math.random() * data.length
+            );
+
+            const selectedMovie = data[randomIndex];
+
+            rouletteResult.textContent =
+                `Tonight's movie: ${selectedMovie.name}`;
+
+        } catch (error) {
+            rouletteResult.textContent =
+                "Unable to recommend a movie.";
+            console.error(error);
+        }
+    });
+}
