@@ -4,17 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CineScope | Movie Details</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="js/app.js" defer></script>
 </head>
-<script src="js/app.js" defer></script>
 
 <body>
 
     <header>
         <h1>CineScope</h1>
 
-        <button id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <button id="menuToggle" type="button"
+            aria-label="Toggle navigation" aria-expanded="false">
             ☰
         </button>
 
@@ -32,45 +35,29 @@
     </header>
 
     <main>
-        <section>
-            <h2>Movie Details</h2>
 
-            <h3>Inception</h3>
-
-            <img src="https://placehold.co/300x400?text=Inception" alt="Placeholder poster for Inception">
-
-            <p><strong>Genre:</strong> Science Fiction / Thriller</p>
-            <p><strong>Release Year:</strong> 2010</p>
-            <p><strong>Director:</strong> Christopher Nolan</p>
-            <p><strong>Rating:</strong> 8.8/10 (sample rating)</p>
-        </section>
-
-        <section>
-            <h2>Movie Story</h2>
-            <p>
-                A skilled thief enters people's dreams to
-                steal valuable information and faces a
-                challenging mission.
-            </p>
-
-            <a href="reviews.html">Write a Review</a>
-        </section>
         <section id="movieDetails">
-            <h2>Movie Information</h2>
+
+            <h2>Movie Details</h2>
 
             <div id="detailsContainer">
                 <p>Loading movie details...</p>
             </div>
 
             <a href="explore.html">Back to Explore Movies</a>
+
             <a href="reviews.html">Write a Review</a>
+
         </section>
+
     </main>
 
     <footer>
-        <p><span class="currentYear">2026</span> CineScope. All rights reserved.</p>
+        <p>
+            <span class="currentYear">2026</span>
+            CineScope. All rights reserved.
+        </p>
     </footer>
 
 </body>
-
 </html>

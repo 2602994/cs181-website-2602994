@@ -240,3 +240,10 @@ body.dark nav a {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+.movie-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
